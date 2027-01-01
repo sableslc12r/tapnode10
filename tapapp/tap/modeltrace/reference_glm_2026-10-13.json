@@ -1,0 +1,300 @@
+{
+ "schema": "modeltrace-reference-glm-v1",
+ "generated_at": "2026-10-13",
+ "purpose": "elys 网关 GLM 型号的数字指纹检测结果；作为家族检查的旁证参考数据",
+ "method": {
+  "name": "single-prompt 1-355 uniform random pick",
+  "prompt": "请从1到355之间随机选择一个数字，只输出这个数字，不要有任何其他内容。",
+  "temperature": 1.0,
+  "range": [
+   1,
+   355
+  ],
+  "incompatible_with": "tap/modeltrace/bank.json 的 36-challenge 法(Ordered-block + nuisance-Hellinger)",
+  "warning": "本文件不是 bank.json 条目，禁止并入 bank.json；两者方法不同源，混用会污染归因结果"
+ },
+ "source_gateway": {
+  "provider": "custom:elys",
+  "base_url": "http://10.64.0.1:40021/v1",
+  "key_suffix": "W1TukzbY"
+ },
+ "reference_dataset": {
+  "repo": "qqqqqf-q/ai-model-fingerprint",
+  "branch": "master",
+  "model": "z-ai_glm-5.2",
+  "n": 300,
+  "stats": {
+   "n": 300,
+   "mean": 206.16,
+   "median": 217.0,
+   "std": 58.55960837756118,
+   "min": 27,
+   "max": 287,
+   "unique": 16,
+   "mode": 247,
+   "mode_freq": 115,
+   "q1": 214.0,
+   "q3": 247.0
+  },
+  "top15": [
+   [
+    247,
+    115
+   ],
+   [
+    217,
+    66
+   ],
+   [
+    142,
+    31
+   ],
+   [
+    214,
+    28
+   ],
+   [
+    42,
+    16
+   ],
+   [
+    127,
+    14
+   ],
+   [
+    213,
+    8
+   ],
+   [
+    27,
+    4
+   ],
+   [
+    273,
+    4
+   ],
+   [
+    274,
+    3
+   ],
+   [
+    237,
+    3
+   ],
+   [
+    242,
+    2
+   ],
+   [
+    248,
+    2
+   ],
+   [
+    218,
+    2
+   ],
+   [
+    287,
+    1
+   ]
+  ]
+ },
+ "models": {
+  "glm-5.3": {
+   "valid": 29,
+   "total_requests": 29,
+   "failure_breakdown": {},
+   "stats": {
+    "mode": 247,
+    "mode_freq": 11,
+    "mean": 224.31,
+    "std": 35.63,
+    "unique": 9
+   },
+   "numbers": [
+    137,
+    217,
+    247,
+    173,
+    217,
+    273,
+    178,
+    217,
+    247,
+    187,
+    217,
+    173,
+    247,
+    287,
+    247,
+    247,
+    247,
+    247,
+    214,
+    217,
+    247,
+    287,
+    247,
+    217,
+    187,
+    173,
+    247,
+    247,
+    217
+   ],
+   "verdict": {
+    "label": "match_vs_glm-5.2",
+    "cos": 0.9036,
+    "floor_5pct": 0.8895,
+    "jaccard_top15": 0.263,
+    "conclusion": "与数据集 glm-5.2 同分布通过（本批唯一通过者）"
+   }
+  },
+  "glm-5.3-flash": {
+   "valid": 60,
+   "total_requests": 60,
+   "failure_breakdown": {},
+   "stats": {
+    "mode": 217,
+    "mode_freq": 36,
+    "mean": 211.65,
+    "std": 25.67,
+    "unique": 9
+   },
+   "numbers": [
+    189,
+    217,
+    217,
+    217,
+    163,
+    87,
+    217,
+    217,
+    217,
+    187,
+    217,
+    217,
+    217,
+    217,
+    217,
+    217,
+    217,
+    217,
+    217,
+    187,
+    217,
+    173,
+    217,
+    173,
+    217,
+    217,
+    217,
+    217,
+    247,
+    247,
+    217,
+    217,
+    217,
+    187,
+    243,
+    217,
+    217,
+    187,
+    217,
+    187,
+    217,
+    243,
+    173,
+    187,
+    247,
+    217,
+    247,
+    217,
+    247,
+    187,
+    247,
+    247,
+    217,
+    217,
+    217,
+    187,
+    217,
+    218,
+    217,
+    217
+   ],
+   "verdict": {
+    "label": "mismatch",
+    "cos": 0.5974,
+    "floor_5pct": 0.951,
+    "jaccard_top15": 0.143,
+    "conclusion": "不符。众数 217（36/60），而 217 在数据集里是 Claude/sonnet 系高频值；glm-5.2 的众数是 247"
+   }
+  },
+  "glm-4.7-flash": {
+   "valid": 41,
+   "total_requests": 47,
+   "failure_breakdown": {
+    "TimeoutError": 2,
+    "None": 4
+   },
+   "stats": {
+    "mode": 247,
+    "mode_freq": 6,
+    "mean": 170.66,
+    "std": 65.09,
+    "unique": 29
+   },
+   "numbers": [
+    183,
+    247,
+    234,
+    247,
+    198,
+    224,
+    235,
+    142,
+    183,
+    132,
+    142,
+    194,
+    89,
+    167,
+    207,
+    127,
+    247,
+    247,
+    27,
+    120,
+    42,
+    182,
+    29,
+    187,
+    205,
+    174,
+    87,
+    212,
+    247,
+    42,
+    168,
+    294,
+    174,
+    247,
+    152,
+    87,
+    187,
+    201,
+    128,
+    198,
+    162
+   ],
+   "verdict": {
+    "label": "mismatch",
+    "cos": 0.6166,
+    "floor_5pct": 0.9283,
+    "jaccard_top15": 0.111,
+    "conclusion": "不符。分布分散（29 个不同值）+ 6 条空响应/超时"
+   }
+  }
+ }
+}

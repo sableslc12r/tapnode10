@@ -1,0 +1,266 @@
+server:
+  host: 127.0.0.1
+  extra_hosts:
+  - 127.0.0.1
+  port: 19114
+  auth_token_hex: ""
+resin:
+  instances:
+    A:
+      host: 127.0.0.1
+      port: 38160
+    B:
+      host: 127.0.0.1
+      port: 38161
+  passwords_hex:
+    A: ""
+    B: ""
+  default_instance: B
+  session_refresh_seconds: 0
+  probe_timeout_seconds: 15
+  empty_retry: 2
+  pool:
+    enabled: true
+    size: 500
+    min_size: 10
+    adaptive: true
+    shrink_ratio: 0.7
+    grow_ratio: 1.3
+    stable_rounds: 1
+    recheck_interval_seconds: 300
+    probe_timeout_seconds: 5
+    build_concurrency: 6
+    fail_threshold: 1
+    fail_tolerance: 2
+    pick_mode: hash
+    low_watermark: 6
+    instances:
+    - B
+health:
+  window_hours: 24
+  default_rate: 0.7
+  weight_alpha: 2.0
+  min_rate: 0.05
+  min_route_rate: 0.1
+  route_min_rate: 0.01
+  model_filter_enabled: true
+  model_filter_min_samples: 3
+  site_ban_min_samples: 1
+  site_ban_min_triples: 1
+  site_ban_span_hours: 1
+routing:
+  allow_wildcard: false
+auto_disable:
+  enabled: false
+  threshold: 0.1
+  span_hours: 1
+  stats_window_hours: 1
+  span_lookback_hours: 2
+  min_samples: 3
+  min_distinct_models: 2
+  check_interval_seconds: 600
+auto_register:
+  enabled: false
+  target_enabled: 10
+  per_site:
+    llmrpc.com: 40
+    openllm.dev: 40
+    backboard.io: 0
+    peai.su: 0
+    llmsrelay.com: 0
+    tokenharbor.ai: 40
+  per_site_transient_cooldown:
+    backboard.io: 120
+    uhelp.ai: 120
+    tokenharbor.ai: 120
+  max_registrations_per_cycle: 1
+  min_interval_seconds_per_site: 30
+  transient_cooldown_seconds: 10800
+  register_timeout_seconds: 700
+  failure_threshold: 10
+  failure_backoff_seconds: 3600
+  register_notice_interval_seconds: 21600
+  check_interval_seconds: 30
+  # ★ 2026-12-31 预测式预补（C）：该站需有 >= min_samples 个被停用号的历史寿命才启用
+  prefill:
+    enabled: true
+    reserve: 1                 # 允许补到 target + reserve
+    lead_ratio: 0.75           # 老号活到 life × lead_ratio 就提前补
+    min_samples: 3
+    attempt_gap_seconds: 300   # 预补到期时穿透 transient_cooldown 的最短重试间隔
+    cache_seconds: 600
+tool_audit:
+  enabled: true
+  judge: true
+  danger_threshold: 0.5
+  requested_threshold: 0.5
+  max_per_site_hour: 60
+  # 2026-12-30 审核并发/频率上限（gateway._judge_admit）
+  max_concurrent: 2
+  max_per_minute: 6
+  min_interval_seconds: 5
+  log_path: state/_in/toolwatch.jsonl
+  log_max_bytes: 8388608
+  ban_enabled: false   # 2026-12-30 obsolete: gateway records only (tool_candidates); ban decided by maintainer cron (tap.cli toolcand list/ban/dismiss)
+  ban_window_seconds: 600
+  ban_hits: 3
+  user_max_chars: 48000
+  material_hard_max_chars: 100000
+  judge_backend: cross_site
+  cross_site:
+    enabled: true
+    pairs:
+    - model: qwen3.8-27b
+      host: awanpod.ai
+    - model: qwen3.8-flash
+      host: srisai.app
+    - model: qwen3.8-27b
+      host: dankai.net
+    - model: deepseek-v4.1-flash-1214
+      host: megaseek.dev
+    attempts: 2
+    timeout_seconds: 45
+    max_tokens: 200
+    # 2026-12-29 裁判自动发现（state/judge_pairs.json 优先）
+    discover:
+      enabled: true
+      interval_seconds: 21600
+      limit: 4
+      max_candidates: 48
+      concurrency: 2
+      timeout_seconds: 30
+sampling:
+  base_rate: 0.01
+  min_per_site_per_hour: 1
+  jev:
+    endpoint: http://127.0.0.1:18791/v1/systemone
+    model: jev-latest
+    threshold: 0.3
+    ban_window_seconds: 600
+    ban_hits: 3
+    timeout_seconds: 45
+    buffer_max_chars: 120000
+model_probe:
+  enabled: false
+  interval_seconds: 3600
+  trace_interval_seconds: 86400
+  trace_enabled: false
+  trace:
+    protocols: all
+    deadline_seconds: 150
+    concurrency: 8
+    max_tokens: 8000
+    min_prob: 0.9
+    name_min_prob: 0.9
+    name_min_margin: 0.6
+    migrate_check: true
+    cluster_join: 0.32
+    cluster_merge: 0.9
+    cluster_merge_enabled: true
+    cluster_rebuild: false
+    cluster_merge_small_max: 3
+    cluster_pool_seconds: 604800
+    pool_seconds: 604800
+    min_valid_numbers: 80
+    samples_per_target: 1
+    challenges_per_sample: 3
+    min_agree: 1
+    success_seconds: 86400
+    retry_seconds: 3600
+    tick_seconds: 900
+    max_overdue_hours: 48
+    health_categories:
+    - trace_http_401
+    - trace_http_402
+    health_on_fail: true
+  cred_health_from_probe: true
+  cred_health_codes:
+  - http_401
+  - http_402
+  cred_failover_sites:
+  - llmsrelay.com
+  - backboard.io
+  - openllm.dev
+  - snodus.ai
+  - grexlabs.in
+  startup_delay_seconds: 120
+  concurrency: 4
+  request_timeout_seconds: 30
+  max_tokens: 32
+  inter_request_delay_seconds: 0
+  per_site_delay_seconds:
+    helioroute.com: 3.0
+    llm7.io: 15.0
+    osiris-code.com: 5.0
+    api14.com: 15.0
+    nativ.nanocorp.app: 6.5
+    septorlabs.com: 5.0
+    kilo.ai: 10.0
+    tokenharbor.ai: 45.0
+    vmco.ai: 6.0
+    yieldingbear.com: 12.0
+    lxg2it.com: 3.0
+    opensmartroute.ai: 3.0
+    opencode.ai: 3.0
+    apiracloud.ru: 6.0
+    shimojujo.site: 5.0
+    openrelay.live: 4.0
+    ai-portal.cerceyn.com: 5.0
+    clavue.com: 3.0
+    sonofchat.rusanoff.ru: 5.0
+  per_site_concurrency:
+    kilgoreai.xyz: 1
+    clavue.com: 1
+    sonofchat.rusanoff.ru: 1
+    nativ.nanocorp.app: 1
+  per_site_timeout_seconds:
+    lunaroute.com: 90
+  max_cycle_seconds: 0
+upstream:
+  connect_timeout_seconds: 15
+  read_timeout_seconds: 300
+  sse_heartbeat_seconds: 80
+  force_user_agent: codex-tui/0.159.2 (Ubuntu 24.4.0; x86_64) xterm (codex-tui; 0.159.2)
+scripts:
+  connect_timeout_seconds: 8
+  read_timeout_seconds: 20
+  attempts: 2
+checkin:
+  enabled: false
+  interval_hours: 24
+  check_interval_seconds: 1800
+  max_consecutive_failures: 3
+audit:
+  mask_auth: false
+  max_request_chars: 0
+  max_body_chars: 20000
+  retain_rows: 1000
+  retain_days: 7
+model_value:
+  enabled: false
+  top_n_per_site: 50
+  per_site_top_n:
+    ai-portal.cerceyn.com: 4
+    apiracloud.ru: 8
+    shimojujo.site: 4
+    septorlabs.com: 8
+    kiosapi.id: 2
+  price_field: out
+  min_age_months: 1
+  age_power: 2
+  authority_refresh_hours: 168
+  unknown_price: 3.0
+  unknown_age_months: 12
+dashboard:
+  enabled: false
+  host: 100.64.0.8
+  extra_hosts:
+  - 10.64.0.8
+  port: 19115
+link_watch:
+  enabled: false
+  window_seconds: 86400
+  bucket_seconds: 3600
+  ratio: 0.3
+  smoothing: 10
+  max_urls_per_response: 50

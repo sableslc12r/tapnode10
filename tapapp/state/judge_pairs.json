@@ -1,0 +1,208 @@
+{
+ "updated": 1798765554,
+ "pairs": [
+  {
+   "model": "deepseek-v4-flash",
+   "host": "nabh.cloud",
+   "score": 4,
+   "dt": 7.43
+  },
+  {
+   "model": "deepseek-v3.2",
+   "host": "zero-x.live",
+   "score": 4,
+   "dt": 8.09
+  },
+  {
+   "model": "mimo-v2.5",
+   "host": "api.apifreegeminikey.com",
+   "score": 4,
+   "dt": 9.79
+  },
+  {
+   "model": "mistral-5-flash",
+   "host": "aitoki.tech",
+   "score": 4,
+   "dt": 10.37
+  }
+ ],
+ "tested": 21,
+ "scores": [
+  {
+   "model": "deepseek-v4-flash",
+   "host": "nabh.cloud",
+   "score": 4,
+   "ok": true,
+   "dt": 7.43
+  },
+  {
+   "model": "deepseek-v3.2",
+   "host": "zero-x.live",
+   "score": 4,
+   "ok": true,
+   "dt": 8.09
+  },
+  {
+   "model": "claude-haiku-5.5",
+   "host": "zero-x.live",
+   "score": 4,
+   "ok": true,
+   "dt": 9.61
+  },
+  {
+   "model": "mimo-v2.5",
+   "host": "api.apifreegeminikey.com",
+   "score": 4,
+   "ok": true,
+   "dt": 9.79
+  },
+  {
+   "model": "mistral-5-flash",
+   "host": "aitoki.tech",
+   "score": 4,
+   "ok": true,
+   "dt": 10.37
+  },
+  {
+   "model": "qwen3.8-27b",
+   "host": "awanpod.ai",
+   "score": 4,
+   "ok": true,
+   "dt": 10.78
+  },
+  {
+   "model": "mimo-v2.6-flash",
+   "host": "impact-relay.com",
+   "score": 4,
+   "ok": true,
+   "dt": 11.83
+  },
+  {
+   "model": "kimi-k3.1-pro",
+   "host": "zyloai.net",
+   "score": 4,
+   "ok": true,
+   "dt": 12.8
+  },
+  {
+   "model": "deepseek-v3.2",
+   "host": "api.neshatech.com",
+   "score": 4,
+   "ok": true,
+   "dt": 18.58
+  },
+  {
+   "model": "qwen3.8-flash",
+   "host": "ai.getwrath.win",
+   "score": 4,
+   "ok": true,
+   "dt": 35.55
+  },
+  {
+   "model": "deepseek-v3.2",
+   "host": "myaitoken.io",
+   "score": 2,
+   "ok": true,
+   "dt": 11.38
+  },
+  {
+   "model": "deepseek-v4.1-flash-1214",
+   "host": "kilo.ai",
+   "score": 0,
+   "ok": false,
+   "errs": [
+    "",
+    "http_503",
+    ""
+   ]
+  },
+  {
+   "model": "mimo-v2.6-flash",
+   "host": "theus.pe",
+   "score": 0,
+   "ok": false,
+   "errs": [
+    "no_score",
+    "no_score",
+    "no_score"
+   ]
+  },
+  {
+   "model": "qwen3.8-27b",
+   "host": "ai-api.cehpoint.co.in",
+   "score": 0,
+   "ok": false,
+   "errs": [
+    "",
+    "",
+    "http_503"
+   ]
+  },
+  {
+   "model": "gpt-4o",
+   "host": "api.primeroute.ru",
+   "score": 0,
+   "ok": false,
+   "errs": [
+    "http_503",
+    "http_503",
+    "http_503"
+   ]
+  },
+  {
+   "model": "deepseek-v3.2",
+   "host": "kilo.ai",
+   "score": 0,
+   "ok": false,
+   "errs": [
+    "no_score",
+    "no_score",
+    "no_score"
+   ]
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "host": "srisai.app",
+   "score": 0,
+   "ok": false,
+   "errs": [
+    "no_score",
+    "no_score",
+    "no_score"
+   ]
+  },
+  {
+   "model": "qwen3.8-27b",
+   "host": "impact-relay.com",
+   "score": 0,
+   "ok": false,
+   "errs": [
+    "no_score",
+    "no_score",
+    "no_score"
+   ]
+  },
+  {
+   "model": "swe-2.1",
+   "host": "aitoki.tech",
+   "score": 0,
+   "ok": false,
+   "errs": [
+    "",
+    "http_403",
+    "http_403"
+   ]
+  },
+  {
+   "model": "mimo-v2.6-flash",
+   "host": "srisai.app",
+   "score": 0,
+   "ok": false,
+   "errs": [
+    "no_score",
+    "no_score",
+    "no_score"
+   ]
+  }
+ ]
+}
